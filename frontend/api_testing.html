@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Testing - Toko Makanan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding: 20px; }
+    .endpoint-box { border-left: 4px solid #667eea; }
+    pre { background-color: #f4f4f4; padding: 15px; border-radius: 5px; }
+    .success { color: #28a745; }
+    .error { color: #dc3545; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="mb-4">🧪 API Testing Console</h1>
+
+    <div class="row">
+      <div class="col-md-8">
+        <!-- Products List -->
+        <div class="card endpoint-box mb-3">
+          <div class="card-header bg-primary text-white">
+            <strong>GET</strong> /backend/products_list.php
+          </div>
+          <div class="card-body">
+            <button class="btn btn-sm btn-primary" onclick="testAPI('GET', '/UTS_Raka_194/backend/products_list.php')">
+              Test Request
+            </button>
+            <div id="result-products" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- Categories List -->
+        <div class="card endpoint-box mb-3">
+          <div class="card-header bg-primary text-white">
+            <strong>GET</strong> /backend/categories_list.php
+          </div>
+          <div class="card-body">
+            <button class="btn btn-sm btn-primary" onclick="testAPI('GET', '/UTS_Raka_194/backend/categories_list.php')">
+              Test Request
+            </button>
+            <div id="result-categories" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- Add Product (Admin) -->
+        <div class="card endpoint-box mb-3">
+          <div class="card-header bg-warning text-dark">
+            <strong>POST</strong> /backend/products_add.php (Admin Only)
+          </div>
+          <div class="card-body">
+            <form onsubmit="testAddProduct(event)">
+              <div class="mb-2">
+                <input type="text" class="form-control form-control-sm" placeholder="Code" id="add-code" required>
+              </div>
+              <div class="mb-2">
+                <input type="text" class="form-control form-control-sm" placeholder="Name" id="add-name" required>
+              </div>
+              <div class="mb-2">
+                <input type="number" class="form-control form-control-sm" placeholder="Price" id="add-price" required>
+              </div>
+              <div class="mb-2">
+                <input type="number" class="form-control form-control-sm" placeholder="Stock" id="add-stock" required>
+              </div>
+              <div class="mb-2">
+                <select class="form-control form-control-sm" id="add-category" required>
+                  <option value="">Pilih Kategori</option>
+                  <option value="1">Makanan Ringan</option>
+                  <option value="2">Gorengan</option>
+                  <option value="3">Minuman</option>
+                  <option value="4">Paket Hemat</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-sm btn-warning">Add Product</button>
+            </form>
+            <div id="result-add" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- Checkout -->
+        <div class="card endpoint-box mb-3">
+          <div class="card-header bg-success text-white">
+            <strong>POST</strong> /backend/checkout.php
+          </div>
+          <div class="card-body">
+            <p class="text-muted small">Testing checkout dengan sample items</p>
+            <button class="btn btn-sm btn-success" onclick="testCheckout()">
+              Test Checkout
+            </button>
+            <div id="result-checkout" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Response Panel -->
+      <div class="col-md-4">
+        <div class="card sticky-top">
+          <div class="card-header bg-dark text-white">
+            📊 Response
+          </div>
+          <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+            <div id="response-panel">
+              <p class="text-muted small">Response akan muncul di sini</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function displayResponse(data, elementId) {
+      const panel = document.getElementById('response-panel');
+      const element = document.getElementById(elementId);
+      
+      const formatted = JSON.stringify(data, null, 2);
+      const html = `<pre>${formatted}</pre>`;
+      
+      element.innerHTML = html;
+      panel.innerHTML = html;
+    }
+
+    function testAPI(method, url) {
+      fetch(url, { method: method })
+        .then(r => r.json())
+        .then(data => {
+          const resultId = url.includes('products') ? 'result-products' : 'result-categories';
+          displayResponse(data, resultId);
+        })
+        .catch(err => {
+          const element = document.getElementById('result-products');
+          element.innerHTML = `<p class="error">❌ Error: ${err.message}</p>`;
+        });
+    }
+
+    function testAddProduct(e) {
+      e.preventDefault();
+      
+      const formData = new FormData();
+      formData.append('code', document.getElementById('add-code').value);
+      formData.append('name', document.getElementById('add-name').value);
+      formData.append('price', document.getElementById('add-price').value);
+      formData.append('stock', document.getElementById('add-stock').value);
+      formData.append('category_id', document.getElementById('add-category').value);
+      formData.append('description', 'Product from API testing');
+
+      fetch('/UTS_Raka_194/backend/products_add.php', {
+        method: 'POST',
+        body: formData
+      })
+        .then(r => r.json())
+        .then(data => {
+          displayResponse(data, 'result-add');
+        })
+        .catch(err => {
+          const element = document.getElementById('result-add');
+          element.innerHTML = `<p class="error">❌ Error: ${err.message}</p>`;
+        });
+    }
+
+    function testCheckout() {
+      const items = [
+        { product_id: 1, qty: 2 },
+        { product_id: 3, qty: 1 }
+      ];
+
+      fetch('/UTS_Raka_194/backend/checkout.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: items })
+      })
+        .then(r => r.json())
+        .then(data => {
+          displayResponse(data, 'result-checkout');
+        })
+        .catch(err => {
+          const element = document.getElementById('result-checkout');
+          element.innerHTML = `<p class="error">❌ Error: ${err.message}</p>`;
+        });
+    }
+  </script>
+</body>
+</html>

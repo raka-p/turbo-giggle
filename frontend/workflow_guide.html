@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow Visualization - Toko Makanan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .workflow-step {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border-left: 5px solid #667eea;
+      transition: transform 0.3s ease;
+    }
+
+    .workflow-step:hover {
+      transform: translateX(10px);
+    }
+
+    .step-number {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      font-weight: bold;
+      margin-right: 15px;
+      font-size: 1.2rem;
+    }
+
+    .step-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .step-content {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      border-left: 3px solid #667eea;
+    }
+
+    .arrow {
+      text-align: center;
+      font-size: 2rem;
+      color: #667eea;
+      margin: 10px 0;
+    }
+
+    .code-block {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      font-family: 'Monaco', 'Courier New', monospace;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .feature-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .feature-list li:before {
+      content: "✅ ";
+      color: #28a745;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 2px solid #667eea;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      background: #667eea;
+      color: white;
+    }
+
+    .database-table {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+
+    .database-table table {
+      font-size: 0.9rem;
+    }
+
+    .database-table th {
+      background: #667eea;
+      color: white;
+    }
+
+    .summary-box {
+      background: #e8f5e9;
+      border-left: 4px solid #28a745;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .summary-box h5 {
+      color: #28a745;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🍌 Workflow Lengkap: Pilih Menu → Checkout</h1>
+      <p class="lead mt-2">Panduan interaktif step-by-step</p>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="text-center mb-4">
+      <button class="tab-btn active" onclick="showTab('overview')">📋 Overview</button>
+      <button class="tab-btn" onclick="showTab('detailed')">📖 Detail</button>
+      <button class="tab-btn" onclick="showTab('database')">📊 Database</button>
+      <button class="tab-btn" onclick="showTab('testing')">🧪 Testing</button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <div id="overview" class="tab-content active">
+      <!-- Step 1 -->
+      <div class="workflow-step">
+        <div class="step-title">
+          <span class="step-number">1</span>
+          🏠 Homepage (index.html)
+        </div>
+        <div class="step-content">
+          <p><strong>URL:</strong> http://localhost/UTS_Raka_194/frontend/index.html</p>
+          <ul class="feature-list">
+            <li>Tampilkan welcome message & hero banner</li>
+            <li>Showcase 4 menu unggulan (Pisang Lumer, Banana Boom, Cireng, Enoki)</li>
+            <li>Tombol "Lihat Menu Lengkap" → ke product.html</li>
+            <li>Navbar dengan cart count = 0</li>
+            <li>main.js loaded untuk cart functions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="arrow">⬇️</div>
+
+      <!-- Step 2 -->
+      <div class="workflow-step">
+        <div class="step-title">
+          <span class="step-number">2</span>
+          🍽️ Menu Page (product.html)
+        </div>
+        <div class="step-content">
+          <p><strong>URL:</strong> http://localhost/UTS_Raka_194/frontend/product.html</p>
+          <ul class="feature-list">
+            <li>API Call: GET /backend/products_list.php</li>
+            <li>Display 16 produk dalam grid</li>
+            <li>Filter buttons untuk 4 kategori</li>
+            <li>Setiap card: nama, harga, stock, kategori badge</li>
+            <li>Tombol "🛒 Tambah ke Keranjang"</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="arrow">⬇️</div>
+
+      <!-- Step 3 -->
+      <div class="workflow-step">
+        <div class="step-title">
+          <span class="step-number">3</span>
+          ➕ Tambah Ke Keranjang
+        </div>
+        <div class="step-content">
+          <p><strong>Function:</strong> addToCart(productId) di main.js</p>
+          <ul class="feature-list">
+            <li>Ambil cart dari localStorage</li>
+            <li>Cek produk sudah ada atau baru</li>
+            <li>Tambah quantity atau insert item baru</li>
+            <li>Simpan ke localStorage</li>
+            <li>Update cart count di navbar</li>
+            <li>Visual feedback: "✅ Ditambahkan!"</li>
+          </ul>
+          <div class="code-block">
+localStorage.cart = '[{"product_id": 1, "qty": 2}, {"product_id": 3, "qty": 1}]'
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow">⬇️</div>
+
+      <!-- Step 4 -->
+      <div class="workflow-step">
+        <div class="step-title">
+          <span class="step-number">4</span>
+          🛒 Cart Page (cart.html)
+        </div>
+        <div class="step-content">
+          <p><strong>URL:</strong> http://localhost/UTS_Raka_194/frontend/cart.html</p>
+          <ul class="feature-list">
+            <li>API Call: GET /backend/products_list.php</li>
+            <li>Ambil items dari localStorage</li>
+            <li>Fetch nama & harga dari API response</li>
+            <li>Hitung total price</li>
+            <li>Render cart items + summary</li>
+            <li>Opsi: remove items, clear cart</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="arrow">⬇️</div>
+
+      <!-- Step 5 -->
+      <div class="workflow-step">
+        <div class="step-title">
+          <span class="step-number">5</span>
+          ✅ Checkout (checkout.php)
+        </div>
+        <div class="step-content">
+          <p><strong>Endpoint:</strong> POST /backend/checkout.php</p>
+          <ul class="feature-list">
+            <li>User klik "✅ Proses Checkout"</li>
+            <li>Send POST request dengan JSON items</li>
+            <li>Backend validasi & process transaksi</li>
+            <li>Update stock produk</li>
+            <li>Buat record di transactions & transaction_items</li>
+            <li>Return transaction_id</li>
+            <li>Clear localStorage cart</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="arrow">⬇️</div>
+
+      <!-- Step 6 -->
+      <div class="workflow-step">
+        <div class="step-title">
+          <span class="step-number">6</span>
+          🎉 Success!
+        </div>
+        <div class="step-content">
+          <ul class="feature-list">
+            <li>Alert: "Pesanan berhasil! ID Transaksi: 1"</li>
+            <li>Cart kosong & reset</li>
+            <li>Stock berkurang di database</li>
+            <li>Transaksi tercatat</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILED TAB -->
+    <div id="detailed" class="tab-content">
+      <div class="workflow-step">
+        <h3>📋 Data Structure</h3>
+        
+        <h5 class="mt-4">LocalStorage Cart Structure:</h5>
+        <div class="code-block">
+{
+  "items": [
+    {"product_id": 1, "qty": 2},
+    {"product_id": 3, "qty": 1},
+    {"product_id": 4, "qty": 1}
+  ]
+}
+        </div>
+
+        <h5 class="mt-4">Product API Response:</h5>
+        <div class="code-block">
+{
+  "id": 1,
+  "category_id": 1,
+  "code": "MK001",
+  "name": "Pisang Lumer",
+  "price": "15000.00",
+  "stock": 50,
+  "category": "Makanan Ringan"
+}
+        </div>
+
+        <h5 class="mt-4">Checkout Request JSON:</h5>
+        <div class="code-block">
+{
+  "items": [
+    {"product_id": 1, "qty": 2},
+    {"product_id": 3, "qty": 1}
+  ]
+}
+        </div>
+
+        <h5 class="mt-4">Checkout Response:</h5>
+        <div class="code-block">
+{
+  "ok": true,
+  "transaction_id": 1
+}
+        </div>
+      </div>
+    </div>
+
+    <!-- DATABASE TAB -->
+    <div id="database" class="tab-content">
+      <div class="workflow-step">
+        <h3>📊 Database Changes</h3>
+
+        <h5 class="mt-4">BEFORE Checkout:</h5>
+        <div class="database-table">
+          <h6>Products Table (relevant items)</h6>
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>stock</th>
+                <th>price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Pisang Lumer</td>
+                <td>50</td>
+                <td>15000</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Cireng</td>
+                <td>60</td>
+                <td>12000</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Enoki</td>
+                <td>40</td>
+                <td>20000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 class="mt-4">AFTER Checkout:</h5>
+        <div class="database-table">
+          <h6>Products Table (updated stock)</h6>
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>stock</th>
+                <th>note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #fff3cd;">
+                <td>1</td>
+                <td>Pisang Lumer</td>
+                <td>48 ← 50 - 2</td>
+                <td>Berkurang</td>
+              </tr>
+              <tr style="background: #fff3cd;">
+                <td>3</td>
+                <td>Cireng</td>
+                <td>59 ← 60 - 1</td>
+                <td>Berkurang</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Enoki</td>
+                <td>40</td>
+                <td>Tidak berubah</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="database-table">
+          <h6 class="mt-4">Transactions Table (NEW)</h6>
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>user_id</th>
+                <th>total</th>
+                <th>created_at</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #d4edda;">
+                <td>1</td>
+                <td>1</td>
+                <td>42000</td>
+                <td>2025-11-12 10:30:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="database-table">
+          <h6 class="mt-4">Transaction_Items Table (NEW)</h6>
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>transaction_id</th>
+                <th>product_id</th>
+                <th>qty</th>
+                <th>price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #d4edda;">
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>2</td>
+                <td>15000</td>
+              </tr>
+              <tr style="background: #d4edda;">
+                <td>2</td>
+                <td>1</td>
+                <td>3</td>
+                <td>1</td>
+                <td>12000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTING TAB -->
+    <div id="testing" class="tab-content">
+      <div class="workflow-step">
+        <h3>🧪 Testing Checklist</h3>
+
+        <div class="summary-box">
+          <h5>✅ STEP 1: Homepage Load</h5>
+          <ul>
+            <li>[ ] Akses http://localhost/UTS_Raka_194/frontend/index.html</li>
+            <li>[ ] Halaman load tanpa error</li>
+            <li>[ ] Cart count = 0</li>
+            <li>[ ] Klik "Lihat Menu Lengkap" → ke product.html</li>
+          </ul>
+        </div>
+
+        <div class="summary-box">
+          <h5>✅ STEP 2: Product Listing</h5>
+          <ul>
+            <li>[ ] Akses http://localhost/UTS_Raka_194/frontend/product.html</li>
+            <li>[ ] Muncul 16 produk</li>
+            <li>[ ] Filter kategori works</li>
+            <li>[ ] Setiap produk ada tombol "Tambah ke Keranjang"</li>
+          </ul>
+        </div>
+
+        <div class="summary-box">
+          <h5>✅ STEP 3-4: Add to Cart & View</h5>
+          <ul>
+            <li>[ ] Klik "Tambah" → button jadi "✅ Ditambahkan!"</li>
+            <li>[ ] Cart count navbar update</li>
+            <li>[ ] localStorage.cart berisi item</li>
+            <li>[ ] Klik keranjang → cart.html load</li>
+          </ul>
+        </div>
+
+        <div class="summary-box">
+          <h5>✅ STEP 5: Checkout</h5>
+          <ul>
+            <li>[ ] Cart page tampil dengan items & total</li>
+            <li>[ ] Klik "✅ Proses Checkout"</li>
+            <li>[ ] Alert: "Pesanan berhasil! ID Transaksi: X"</li>
+            <li>[ ] Cart kosong setelah checkout</li>
+          </ul>
+        </div>
+
+        <div class="summary-box">
+          <h5>✅ STEP 6: Database Verification</h5>
+          <ul>
+            <li>[ ] Buka phpMyAdmin</li>
+            <li>[ ] Check transactions table → ada record baru</li>
+            <li>[ ] Check transaction_items → ada items</li>
+            <li>[ ] Check products table → stock berkurang</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-box" style="margin-top: 40px;">
+      <h5>📝 Summary</h5>
+      <p><strong>Total Steps:</strong> 6</p>
+      <p><strong>Files Involved:</strong> 6 (index.html, product.html, cart.html, main.js, checkout.php, Transaction.php)</p>
+      <p><strong>API Calls:</strong> 2 (products_list.php, checkout.php)</p>
+      <p><strong>Database Tables:</strong> 4 (products, categories, transactions, transaction_items)</p>
+      <p class="mt-3"><strong>Status: COMPLETE & READY TO USE ✅</strong></p>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabName) {
+      // Hide all tabs
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(c => c.classList.remove('active'));
+      
+      // Remove active from all buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      
+      // Show selected tab
+      document.getElementById(tabName).classList.add('active');
+      
+      // Activate button
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

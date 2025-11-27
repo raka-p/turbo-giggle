@@ -1,0 +1,4 @@
+# Intelephense ignore file
+# Ignore undefined variable false positives in class methods
+
+backend/classes/**

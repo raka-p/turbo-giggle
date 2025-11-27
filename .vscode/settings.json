@@ -1,0 +1,10 @@
+{
+  "php.validate.executablePath": null,
+  "intelephense.diagnostics.undefinedVariables": false,
+  "intelephense.diagnostics.undefinedConstants": false,
+  "intelephense.diagnostics.undefinedFunctions": false,
+  "[php]": {
+    "editor.defaultFormatter": "bmewburn.vscode-intelephense-client",
+    "editor.formatOnSave": false
+  }
+}

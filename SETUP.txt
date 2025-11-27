@@ -1,0 +1,125 @@
+🍌 SETUP INSTRUCTIONS - Toko Makanan Ringan
+=============================================
+
+## 🚀 QUICK START
+
+### STEP 1: Import Database
+1. Buka phpMyAdmin: http://localhost/phpmyadmin
+2. Klik "Import" atau "Impor"
+3. Pilih file: database/menu_makanan.sql
+4. Klik "Go" atau "Jalankan"
+5. Database akan otomatis dibuat dengan semua tabel dan data
+
+### STEP 2: Verifikasi File
+Pastikan file berikut sudah ada dan tidak ada error:
+- backend/config.php ✅
+- backend/classes/Database.php ✅
+- backend/init.php ✅
+- All PHP files in backend/ ✅
+- All HTML files in frontend/ ✅
+
+### STEP 3: Akses Aplikasi
+
+**Customer Page:**
+http://localhost/UTS_Raka_194/frontend/index.html
+
+**Product Menu:**
+http://localhost/UTS_Raka_194/frontend/product.html
+
+**Shopping Cart:**
+http://localhost/UTS_Raka_194/frontend/cart.html
+
+**Admin Dashboard:**
+http://localhost/UTS_Raka_194/frontend/admin_dashboard.html
+
+---
+
+## 📋 MENU YANG TERSEDIA
+
+### 🥜 Makanan Ringan
+- Pisang Lumer (Rp 15.000)
+- Banana Boom (Rp 18.000)
+- Cireng (Rp 12.000)
+- Enoki (Rp 20.000)
+
+### 🍖 Gorengan
+- Pisang Lumer Premium (Rp 20.000)
+- Cireng Pedas (Rp 15.000)
+- Enoki Spicy (Rp 25.000)
+- Banana Boom Crispy (Rp 22.000)
+
+### 🧃 Minuman
+- Es Teh Manis (Rp 8.000)
+- Jus Pisang (Rp 12.000)
+- Smoothie Enoki (Rp 15.000)
+- Es Jeruk Hangat (Rp 7.000)
+
+### 📦 Paket Hemat
+- Paket Berdua (Rp 50.000)
+- Paket Keluarga (Rp 120.000)
+- Paket Hemat Makanan (Rp 40.000)
+- Paket Kombinasi Gorengan (Rp 65.000)
+
+---
+
+## 🔑 ADMIN LOGIN
+
+Username: admin
+Password: (hashed dengan BCRYPT, default dari database)
+
+Untuk mengganti password, gunakan command:
+```php
+echo password_hash('password_baru', PASSWORD_BCRYPT);
+```
+
+---
+
+## 🛠️ TROUBLESHOOTING
+
+### Error: "Database connection failed"
+- Check config.php apakah credentials sudah benar
+- Pastikan MySQL service sudah running
+- Cek port MySQL (default 3306)
+
+### Error: "Table not found"
+- Pastikan database sudah diimport dengan benar
+- Jalankan ulang import: database/menu_makanan.sql
+
+### Cart tidak menyimpan data
+- Cek apakah browser memperbolehkan localStorage
+- Buka DevTools > Application > LocalStorage
+
+### Admin dashboard tidak bisa tambah produk
+- Pastikan sudah login sebagai admin
+- Check apakah session sudah aktif
+- Lihat console untuk error message
+
+---
+
+## 📱 FITUR YANG TERSEDIA
+
+✅ Melihat daftar produk
+✅ Filter produk by kategori
+✅ Tambah ke keranjang
+✅ Lihat keranjang
+✅ Checkout pesanan
+✅ Register & Login
+✅ Admin dashboard
+✅ Tambah/Hapus produk (admin)
+
+---
+
+## 💡 TIPS
+
+- Gunakan browser modern (Chrome, Firefox, Edge)
+- Clear browser cache jika ada masalah
+- Jangan lupa save database backup sebelum modifikasi
+- Untuk development, aktifkan error reporting di config.php
+
+---
+
+## 📧 BANTUAN
+
+Jika ada pertanyaan atau masalah, cek file README.md untuk dokumentasi lengkap.
+
+Good luck dengan UTS-nya! 🍌🤤
